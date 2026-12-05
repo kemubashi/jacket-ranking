@@ -1,5 +1,7 @@
 # 羽榜 DownRank · 羽绒服品牌榜单站
 
+**在线访问：<https://kemubashi.github.io/jacket-ranking/>** ｜ 仓库：<https://github.com/kemubashi/jacket-ranking>
+
 一个**零依赖静态站点**：把「哪个羽绒服品牌好」拆成五个可调权重的维度，让排名随你的优先级实时重排。
 
 > ⚠️ **数据声明**：本站是榜单产品原型 / 设计演示。站内 25 个品牌的评分、价格、参数均为**编辑整理的演示数据**，
@@ -27,6 +29,7 @@ python -m http.server 8080     # 然后打开 http://127.0.0.1:8080
 | `brand.html?id=` | 品牌详情 | 五维雷达图、优缺点、代表型号、同价位替代、在 6 个榜单中的名次 |
 | `compare.html` | 对比台（最多 3 个） | 槽位式选择、雷达叠加、指标高亮最优、自动生成对比结论、选择持久化；支持可分享的 `?ids=bosideng,canadagoose,arcteryx` |
 | `about.html` | 评分方法论 + 参数词典 | 公式与权重的完整说明、10 条吊牌参数释义、数据边界与免责声明 |
+| `404.html` | 自定义错误页 | 按第一段路径推算站点根，重写站内链接，任意层级 404 都能正确跳回 |
 
 ## 评分模型
 
@@ -44,16 +47,49 @@ python -m http.server 8080     # 然后打开 http://127.0.0.1:8080
 
 六套预设权重会产生 **4 个不同的冠军**，这正是本站的论点：换个视角，第一名就换人。
 
+## 部署（GitHub Pages）
+
+站点已发布在 **<https://kemubashi.github.io/jacket-ranking/>**，配置为：
+
+- 仓库：`kemubashi/jacket-ranking`（public），Pages 源 = `main` 分支 `/` 根目录
+- 根目录放 `.nojekyll`：跳过 Jekyll 处理，构建更快且不会忽略特殊文件
+- 所有链接都是相对路径，因此放在任意子路径下都能正常工作
+- 根目录放 `404.html`：Pages 的 `custom_404` 会自动接管不存在的路径
+
+**日常更新（正常网络环境）**——克隆后直接改、直接推：
+
+```bash
+git clone https://github.com/kemubashi/jacket-ranking.git
+cd jacket-ranking
+# 修改 index.html / assets/... 后
+git add -A && git commit -m "更新榜单数据" && git push
+```
+
+**受限网络下（git 出网被拦截时）**——用 GitHub Git Data API 发布，效果与 push 相同：
+
+```bash
+powershell -NoProfile -ExecutionPolicy Bypass -File .verify/deploy-pages.ps1 -Repo jacket-ranking
+```
+
+脚本会：上传全部文件 → 基于当前 `main` 建 tree → 生成一次提交 → 更新 ref，
+因此保留完整历史、不做 force push。首次建仓可加 `-CreateRepo -EnablePages`；
+要清理旧文件（如替换别的仓库里的站点）用 `-RemovePaths app.js,styles.css`。
+
 ## 目录
 
 ```
 downrank/
 ├── index.html  ranking.html  brand.html  compare.html  about.html
+├── 404.html                          # GitHub Pages 自定义 404（自动推算站点根路径）
 ├── assets/css/style.css              # 设计系统（CSS 变量 · 浅/深双主题 · 响应式 · 打印样式）
 ├── assets/js/data.js                 # 数据层：25 品牌 + 6 场景 + 5 维度 + 6 榜单预设
 ├── assets/js/ui.js                   # 共享层：评分模型、主题、雷达图、对比清单、组件
 ├── assets/js/{index,ranking,brand,compare}.js
-└── .verify/check.js  .verify/render-check.ps1    # 两层验证脚本
+├── .nojekyll  .gitignore  LICENSE
+└── .verify/
+    ├── check.js                      # 逻辑与契约检查（Node，无需浏览器）
+    ├── render-check.ps1              # 渲染冒烟测试（无头浏览器）
+    └── deploy-pages.ps1              # 受限网络下的 API 发布脚本
 ```
 
 ## 验证
