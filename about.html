@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评分方法论与参数词典 — 羽榜 DownRank</title>
+<meta name="description" content="羽榜的评分模型说明：五个维度如何定义、综合分如何计算、为什么不做唯一榜单，以及羽绒服吊牌参数（蓬松度、绒子含量、充绒量）的完整词典。">
+<meta name="theme-color" content="#0a1424">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7ae0'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>羽</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <span class="logo-glyph">羽</span>
+      <span>羽榜<small>DownRank</small></span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="ranking.html">品牌榜单</a>
+      <a href="compare.html">对比台 <span class="pill pill-warm" data-compare-count style="display:none;padding:1px 7px;font-size:11px"></span></a>
+      <a href="about.html">评分方法</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" style="margin-left:6px">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section-tight" style="padding-top:34px">
+  <div class="wrap">
+    <div class="eyebrow">Methodology · 方法论</div>
+    <h1 style="font-size:clamp(26px,3.4vw,38px)">评分怎么来的</h1>
+    <p style="color:var(--text-soft);max-width:72ch;font-size:16px">
+      大多数「羽绒服排行榜」的最大问题不是数据错，而是<b>没有告诉你排序依据是什么</b>。
+      同一批品牌，只要权重一变，第一名就换人。所以本站把权重交给你，并把计算过程摊开写在这里。
+    </p>
+
+    <div class="card panel" style="margin-top:22px">
+      <h3>综合分公式</h3>
+      <pre class="mono" style="margin:12px 0 0;padding:16px;background:var(--bg-sunken);border-radius:var(--radius-sm);overflow-x:auto;font-size:13.5px;line-height:1.9">综合分 = (保暖 × w₁ + 用料 × w₂ + 性价比 × w₃ + 设计 × w₄ + 售后 × w₅)
+         ÷ (w₁ + w₂ + w₃ + w₄ + w₅)
+
+默认权重：w₁=0.30  w₂=0.22  w₃=0.20  w₄=0.16  w₅=0.12   （合计 1.00）
+
+例：波司登 = (9.2×0.30 + 8.8×0.22 + 8.4×0.20 + 8.2×0.16 + 8.6×0.12) ÷ 1.00
+          = 2.760 + 1.936 + 1.680 + 1.312 + 1.032 = 8.72 → 显示 8.7
+
+极寒榜改为 w₁=0.55：同一品牌的得分与名次会立刻变化。</pre>
+      <p class="hint" style="margin-top:12px">滑杆的数值会在计算前自动归一化，所以你不需要把它们凑成 100%。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Dimensions</div>
+        <h2>五个维度分别在衡量什么</h2>
+        <p>每个维度 0–10 分。分数用于比较，不追求绝对精确——它更像一个「专家打分」的量化表达。</p>
+      </div>
+    </div>
+    <div class="method">
+      <div class="card">
+        <div class="num">w 0.30</div>
+        <h4>保暖性能</h4>
+        <p>蓬松度、充绒量、绒子含量、分格结构、防风设计的综合结果。这是羽绒服的第一性功能，默认权重最高。</p>
+      </div>
+      <div class="card">
+        <div class="num">w 0.22</div>
+        <h4>用料做工</h4>
+        <p>面料等级（防风、防泼水、抗撕裂）、羽绒可追溯性、拉链与五金、车缝与防钻绒工艺。</p>
+      </div>
+      <div class="card">
+        <div class="num">w 0.20</div>
+        <h4>性价比</h4>
+        <p>同等参数配置下的价格竞争力。注意：它是「同配置比价」，不是「越便宜越高分」，奢侈品在这里天生吃亏。</p>
+      </div>
+      <div class="card">
+        <div class="num">w 0.16</div>
+        <h4>设计版型</h4>
+        <p>剪裁对身材的修饰、配色与面料质感、场景适应性（能否进办公室、能否进餐厅）。</p>
+      </div>
+      <div class="card">
+        <div class="num">w 0.12</div>
+        <h4>渠道售后</h4>
+        <p>门店可试穿程度、退换货政策、保修与维修体系、尺码与补货稳定性。</p>
+      </div>
+      <div class="card" style="border-style:dashed">
+        <div class="num">?</div>
+        <h4>你的权重</h4>
+        <p>上面是默认值，不是标准答案。真正的正确做法是：先写下你最不能妥协的一项，把它的滑杆拉到底再看榜单。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div class="card panel">
+        <h3>为什么不做「唯一榜单」</h3>
+        <p class="hint" style="font-size:14px">
+          因为在真实购买里，「第一名」几乎总是由使用场景决定的。同一份参数，对哈尔滨通勤的人是刚需，
+          对广州上班的人是负担。把权重交给你，等于把「这榜单适不适合我」这个问题提前回答了。
+        </p>
+        <p class="hint" style="font-size:14px">
+          也因此，本站的榜单会随权重变化而重排——这不是 bug，而是设计目标。
+        </p>
+      </div>
+      <div class="card panel">
+        <h3>数据的边界（请务必读）</h3>
+        <div class="pro-con">
+          <div class="item con"><span>本站所有评分为<b>编辑整理 + 模型估算的演示数据</b>，不是第三方检测结果。</span></div>
+          <div class="item con"><span>价格区间为演示参考值，会随促销、渠道与汇率大幅波动。</span></div>
+          <div class="item con"><span>同一品牌不同系列差异极大（例如潮流款与专业线可能相差 250FP），榜单只代表品牌整体印象。</span></div>
+          <div class="item con"><span>本站不含任何推广链接，也不销售商品；请勿把它当作购买依据的唯一来源。</span></div>
+          <div class="item pro"><span>正确用法：用榜单缩小候选范围到 2–3 个，然后去看吊牌参数、去线下试版型。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="glossary" style="background:var(--bg-elev);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow warm">Glossary</div>
+        <h2>参数词典：吊牌上那些词</h2>
+        <p>看懂这几个词，你在导购面前的判断力会超过大多数人。</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card panel">
+        <span class="pill pill-ice">蓬松度 Fill Power</span>
+        <p class="hint" style="margin:10px 0 0">
+          一盎司羽绒在标准压力下能撑起的体积（立方英寸）。<b>550–600</b> 入门，<b>700</b> 良好，
+          <b>800+</b> 高蓬松。它衡量「单位重量的保暖效率」，而不是绝对保暖量——所以轻量 800FP 可能不如厚重 625FP 暖和。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">绒子含量</span>
+        <p class="hint" style="margin:10px 0 0">
+          羽绒中「绒朵」所占比例，新国标核心指标，<b>低于 50% 不能称为羽绒服</b>。
+          常见 90%、95%，数值越高回弹越快、越不容易钻绒。它替代了旧标准中的「含绒量」概念。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">充绒量 Fill Weight</span>
+        <p class="hint" style="margin:10px 0 0">
+          一件衣服里羽绒的克重。短款常规 100–150g，中长款 180–250g，极寒款可到 300g 以上。
+          <b>保暖 ≈ 充绒量 × 蓬松度 × 结构效率</b>，三者缺一不可。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">鹅绒 vs 鸭绒</span>
+        <p class="hint" style="margin:10px 0 0">
+          同蓬松度下体感差别很小。鹅绒的优势是绒朵更大、蓬松度上限更高、异味更少。
+          成熟期鸭绒（非仔鸭）其实表现很好，<b>低价「鹅绒」往往不如高价优质鸭绒</b>。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">分格充绒 / 立体结构</span>
+        <p class="hint" style="margin:10px 0 0">
+          把羽绒分在独立格子里，避免走动时全部堆到一角。立体结构（立衬）能让羽绒充分蓬开，
+          同样充绒量下保暖性明显更好——这是很多贵的羽绒服真正贵的地方。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">防风 / 防泼水</span>
+        <p class="hint" style="margin:10px 0 0">
+          风会直接带走身体表面的暖空气层，<b>防风对体感保暖的贡献常常大于多塞 50g 绒</b>。
+          防泼水（DWR）应对小雨小雪，但它不是防水，长期使用后需要重新喷涂。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">钻绒</span>
+        <p class="hint" style="margin:10px 0 0">
+          羽绒从缝线或面料缝隙钻出。与绒子含量、面料密度（丹尼尔数）、缝线工艺有关。
+          轻微钻绒属正常，成簇钻出则说明工艺或面料不达标。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">温标（如 TEI）</span>
+        <p class="hint" style="margin:10px 0 0">
+          品牌给出的适用温度等级。要注意它通常基于<b>静态、无风、配合合理内搭</b>的条件。
+          实际体感受风力、湿度、个人耐寒度影响极大，把它当参考区间，不要当承诺。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">可追溯羽绒</span>
+        <p class="hint" style="margin:10px 0 0">
+          可追溯到养殖源头、并符合动物福利标准的羽绒（如 RDS 认证）。它不直接影响保暖，
+          但影响供应链伦理与品牌可信度——本站的「用料做工」维度会体现这一点。
+        </p>
+      </div>
+      <div class="card panel">
+        <span class="pill pill-ice">面料丹尼尔（D）</span>
+        <p class="hint" style="margin:10px 0 0">
+          纱线粗细单位，数值越小越轻越软，但抗撕裂能力越弱。轻量羽绒服常用 10D–20D，
+          日常款 30D–40D，耐磨户外款会更厚。轻与耐用是一对取舍。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Disclosure</div>
+        <h2>免责声明</h2>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>再次强调：</strong>本站是一个榜单产品原型 / 设计演示。收录的 25 个羽绒服品牌名称与商标归各自权利人所有；
+      站内所有评分、价格、参数均为<b>便于演示的编辑示例数据</b>，未经过第三方检测，也不代表任何官方排名。
+      购买前请以品牌官网、吊牌标识与实测体验为准。
+    </div>
+    <p class="data-note">
+      本站不含推广链接、不做商品导购、不收集个人信息。对比选择仅保存在你自己浏览器的本地存储中，可随时通过「清空对比」删除。
+    </p>
+
+    <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="ranking.html">去看实时榜单 →</a>
+      <a class="btn btn-ghost" href="compare.html">打开对比台</a>
+      <a class="btn btn-ghost" href="index.html">回到首页</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <span class="logo-glyph">羽</span>
+          <span>羽榜<small>DownRank</small></span>
+        </a>
+        <p class="disclaimer">一个羽绒服品牌的排序实验：把「哪个牌子好」拆成可调权重的五个维度，让排序逻辑透明可见。</p>
+      </div>
+      <div>
+        <h4>榜单</h4>
+        <ul>
+          <li><a href="ranking.html">实时品牌榜单</a></li>
+          <li><a href="ranking.html?board=extreme">极寒榜</a></li>
+          <li><a href="ranking.html?board=value">性价比榜</a></li>
+          <li><a href="ranking.html?board=urban">都市通勤榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="compare.html">品牌对比台</a></li>
+          <li><a href="about.html">评分方法论</a></li>
+          <li><a href="about.html#glossary">参数词典</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <ul>
+          <li>数据为演示用编辑评分</li>
+          <li>非官方或商业排名</li>
+          <li>价格参数以官方为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 羽榜 DownRank · 演示站点</span>
+      <span>本站不销售商品，不含任何推广链接</span>
+      <span style="margin-left:auto">Made for 羽绒服选购研究</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+  window.DR.initChrome();
+  window.DR.refreshCompareBadge();
+</script>
+</body>
+</html>

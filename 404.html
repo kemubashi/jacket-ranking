@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面不存在 — 羽榜 DownRank</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7ae0'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>羽</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* GitHub Pages 的 404 会对任意路径返回本页，相对链接会解析到错误层级，
+     所以这里按「第一段路径 = 项目名」推算站点根，再重写站内链接。 */
+  (function () {
+    var seg = location.pathname.split('/').filter(Boolean);
+    var base = location.protocol === 'file:' ? '' : '/' + (seg[0] || '') + '/';
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-site-link]').forEach(function (a) {
+        a.setAttribute('href', base + a.getAttribute('data-site-link'));
+      });
+      document.querySelectorAll('[data-site-asset]').forEach(function (l) {
+        l.setAttribute('href', base + l.getAttribute('data-site-asset'));
+      });
+    });
+  })();
+</script>
+</head>
+<body>
+
+<main class="hero" style="min-height:100vh;display:flex;align-items:center">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow" style="color:#7dc4ff">Error 404</div>
+    <h1 style="font-size:clamp(34px,6vw,64px);margin-bottom:14px">这个页面<em>没有上榜</em></h1>
+    <p class="hero-lead" style="margin:0 auto 26px">
+      你访问的地址不存在，或者榜单已经改过结构。<br>
+      下面几个入口都是通的。
+    </p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="index.html" data-site-link="index.html">返回首页</a>
+      <a class="btn btn-ghost" href="ranking.html" data-site-link="ranking.html">看完整榜单</a>
+      <a class="btn btn-ghost" href="compare.html" data-site-link="compare.html">打开对比台</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  /* 关闭 404 页面的主题依赖：直接用深色首屏观感，同时保留主题切换能力 */
+  (function () {
+    try {
+      var t = localStorage.getItem('downrank.theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

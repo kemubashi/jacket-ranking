@@ -1,0 +1,14 @@
+# 验证脚本的浏览器临时产物
+.verify/profile*/
+.verify/dom/
+
+# 部署临时目录
+.deploy-tmp/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/

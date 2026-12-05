@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品牌对比台 — 羽榜 DownRank</title>
+<meta name="description" content="把最多 3 个羽绒服品牌并排对比：五维评分、羽绒参数、价格区间、优缺点与适配场景，并自动给出对比结论。">
+<meta name="theme-color" content="#0a1424">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7ae0'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>羽</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <span class="logo-glyph">羽</span>
+      <span>羽榜<small>DownRank</small></span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="ranking.html">品牌榜单</a>
+      <a href="compare.html">对比台 <span class="pill pill-warm" data-compare-count style="display:none;padding:1px 7px;font-size:11px"></span></a>
+      <a href="about.html">评分方法</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" style="margin-left:6px">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section-tight" style="padding-top:34px">
+  <div class="wrap">
+    <div class="eyebrow">Compare · 对比台</div>
+    <div class="section-head" style="margin-bottom:18px">
+      <div>
+        <h1 style="font-size:clamp(26px,3.4vw,38px)">并排对比最多 3 个品牌</h1>
+        <p>排行榜负责告诉你「谁在前面」，对比台负责告诉你「差在哪」。选择会保存在本机，下次打开还在。</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm" type="button" id="clearAll">清空对比</button>
+    </div>
+
+    <div class="compare-grid" id="slots"></div>
+
+    <div class="card panel" style="margin-top:16px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+      <div class="field" style="margin:0;flex:1;min-width:220px">
+        <label for="addBrand">添加品牌</label>
+        <select class="select" id="addBrand"></select>
+      </div>
+      <button class="btn btn-primary" type="button" id="addBtn">加入对比</button>
+      <button class="btn btn-ghost" type="button" id="randomBtn">随机来三个</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" id="resultSection" style="display:none">
+  <div class="wrap">
+    <div class="layout-2">
+      <div class="card panel">
+        <h3>对比结论</h3>
+        <p class="hint">基于当前对比项自动生成（演示逻辑）</p>
+        <div id="verdict"></div>
+      </div>
+      <div class="card panel">
+        <h3>五维雷达叠加</h3>
+        <p class="hint">形状差异比数字差异更好读</p>
+        <canvas class="radar" id="radarCmp" width="300" height="300" role="img" aria-label="对比品牌雷达图"></canvas>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;overflow:hidden">
+      <div class="table-wrap">
+        <table class="compare-table" id="cmpTable"></table>
+      </div>
+    </div>
+    <p class="data-note">带 ✓ 的单元格表示在该行指标上最优（仅作排序提示，不代表实际体验；价格越低越好、优缺点不参与打分）。</p>
+  </div>
+</section>
+
+<section class="section" id="emptySection">
+  <div class="wrap">
+    <div class="card panel">
+      <div class="empty">
+        <b>还没有加入任何品牌</b>
+        <span>从下拉框选一个品牌，或者直接点下面的热门组合开始。</span>
+      </div>
+      <div class="chips" style="justify-content:center;padding-bottom:8px" id="quickPicks"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <span class="logo-glyph">羽</span>
+          <span>羽榜<small>DownRank</small></span>
+        </a>
+        <p class="disclaimer">一个羽绒服品牌的排序实验：把「哪个牌子好」拆成可调权重的五个维度，让排序逻辑透明可见。</p>
+      </div>
+      <div>
+        <h4>榜单</h4>
+        <ul>
+          <li><a href="ranking.html">实时品牌榜单</a></li>
+          <li><a href="ranking.html?board=extreme">极寒榜</a></li>
+          <li><a href="ranking.html?board=value">性价比榜</a></li>
+          <li><a href="ranking.html?board=urban">都市通勤榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="compare.html">品牌对比台</a></li>
+          <li><a href="about.html">评分方法论</a></li>
+          <li><a href="about.html#glossary">参数词典</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <ul>
+          <li>数据为演示用编辑评分</li>
+          <li>非官方或商业排名</li>
+          <li>价格参数以官方为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 羽榜 DownRank · 演示站点</span>
+      <span>本站不销售商品，不含任何推广链接</span>
+      <span style="margin-left:auto">Made for 羽绒服选购研究</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/compare.js"></script>
+</body>
+</html>

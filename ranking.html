@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羽绒服品牌榜单 · 实时可调权重排名 — 羽榜 DownRank</title>
+<meta name="description" content="25 个羽绒服品牌，按保暖、用料、性价比、设计、售后五维评分实时排名。拖动权重滑杆，排名立刻重算——没有唯一榜单，只有适合你的排序。">
+<meta name="theme-color" content="#0a1424">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7ae0'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>羽</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <span class="logo-glyph">羽</span>
+      <span>羽榜<small>DownRank</small></span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="ranking.html">品牌榜单</a>
+      <a href="compare.html">对比台 <span class="pill pill-warm" data-compare-count style="display:none;padding:1px 7px;font-size:11px"></span></a>
+      <a href="about.html">评分方法</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" style="margin-left:6px">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section-tight" style="padding-top:34px">
+  <div class="wrap">
+    <div class="eyebrow">Live Ranking · 实时榜单</div>
+    <div class="section-head" style="margin-bottom:16px">
+      <div>
+        <h1 style="font-size:clamp(26px,3.4vw,38px)">羽绒服品牌榜单</h1>
+        <p>综合分 = 五个维度按权重加权。默认权重给出「综合榜」，但真正有用的排序取决于你要什么——
+          拖动滑杆，榜单会立刻重排。</p>
+      </div>
+    </div>
+    <div class="board-bar" id="boardBar" role="tablist" aria-label="榜单预设横向切换"></div>
+    <p class="data-note" id="boardDesc"></p>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="console">
+
+      <!-- ------------------------------------------------ 左侧控制台 -->
+      <div>
+        <div class="card panel">
+          <h3>筛选</h3>
+          <p class="hint">按关键词、场景与预算缩小范围</p>
+
+          <div class="field">
+            <label for="q">搜索品牌 / 标签</label>
+            <input class="input" id="q" type="search" placeholder="例如：鹅绒、国货、始祖鸟" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label>适用场景</label>
+            <div class="chips" id="catChips"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:6px">
+            <label for="price">价格带（按品牌价位区间重叠匹配）</label>
+            <select class="select" id="price">
+              <option value="all">不限预算</option>
+              <option value="0-600">¥600 以内</option>
+              <option value="600-1500">¥600 – 1500</option>
+              <option value="1500-3000">¥1500 – 3000</option>
+              <option value="3000-6000">¥3000 – 6000</option>
+              <option value="6000-999999">¥6000 以上</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>权重设置</h3>
+          <p class="hint">这才是本页的重点：你的优先级决定谁第一</p>
+          <div id="weightSliders"></div>
+          <div class="weight-total" id="weightTotal">
+            <span>权重合计</span>
+            <span class="bar"><i></i></span>
+            <span class="mono" id="weightSum">100%</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn btn-ghost btn-sm" type="button" id="resetWeights" style="flex:1">恢复默认</button>
+            <a class="btn btn-ghost btn-sm" href="about.html" style="flex:1">评分说明</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------ 右侧结果 -->
+      <div>
+        <div class="card panel" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:800;font-size:15px" id="resultTitle">综合榜 · 全部品牌</div>
+            <div class="hint" style="margin:2px 0 0" id="resultSub">共 25 个品牌</div>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label class="sr-only" for="sort">排序依据</label>
+            <select class="select" id="sort" style="width:auto">
+              <option value="overall">按综合分</option>
+              <option value="warmth">按保暖性能</option>
+              <option value="material">按用料做工</option>
+              <option value="value">按性价比</option>
+              <option value="design">按设计版型</option>
+              <option value="service">按渠道售后</option>
+              <option value="fillPower">按蓬松度</option>
+              <option value="priceAsc">按价格从低到高</option>
+              <option value="priceDesc">按价格从高到低</option>
+            </select>
+            <div class="chips" role="group" aria-label="视图切换">
+              <button class="chip" type="button" id="viewTable" aria-pressed="true">表格</button>
+              <button class="chip" type="button" id="viewCard" aria-pressed="false">卡片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;overflow:hidden" id="boardBox">
+          <div class="table-wrap">
+            <table class="board" id="boardTable">
+              <thead>
+                <tr>
+                  <th scope="col" class="rank-cell">排名</th>
+                  <th scope="col">品牌</th>
+                  <th scope="col">场景</th>
+                  <th scope="col">羽绒配置</th>
+                  <th scope="col" class="nowrap">价格区间</th>
+                  <th scope="col" class="nowrap">综合分</th>
+                  <th scope="col" class="nowrap">操作</th>
+                </tr>
+              </thead>
+              <tbody id="boardBody"></tbody>
+            </table>
+          </div>
+          <div id="boardCards" class="grid grid-auto" style="padding:18px;display:none"></div>
+          <div id="boardEmpty" class="empty" style="display:none">
+            <b>没有符合条件的品牌</b>
+            <span>试着放宽价格带，或清空搜索关键词。</span>
+          </div>
+        </div>
+
+        <p class="data-note">
+          ⚠️ 评分为演示用编辑评分，非官方数据；价格区间与羽绒参数随市场变动，购买请以品牌官方标注为准。
+          排名主要用来看「排序逻辑」，不是用来替代你的实际试穿。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow warm">Reading the board</div>
+        <h2>四个容易踩的坑</h2>
+      </div>
+    </div>
+    <div class="grid grid-4">
+      <div class="card panel">
+        <h4 style="font-size:15px">① 只看蓬松度不够</h4>
+        <p class="hint" style="margin:6px 0 0">蓬松度（FP）决定「同样重量能锁多少空气」，但真正决定暖不暖的是<b>充绒量 × 蓬松度 × 结构</b>。625FP 的极地派克可以比 800FP 的轻量款更暖。</p>
+      </div>
+      <div class="card panel">
+        <h4 style="font-size:15px">② 认准「绒子含量」</h4>
+        <p class="hint" style="margin:6px 0 0">新国标看的是<b>绒子含量</b>（≥50% 才能叫羽绒服），90% 与 95% 的差距体现在蓬松回弹与钻绒上，不是简单的数字游戏。</p>
+      </div>
+      <div class="card panel">
+        <h4 style="font-size:15px">③ 鹅绒 ≠ 一定比鸭绒好</h4>
+        <p class="hint" style="margin:6px 0 0">同蓬松度下体感差异很小，鹅绒的优势是无异味、蓬松度上限更高。<b>低价鹅绒</b>往往是营销话术。</p>
+      </div>
+      <div class="card panel">
+        <h4 style="font-size:15px">④ 温度标称要看场景</h4>
+        <p class="hint" style="margin:6px 0 0">「-30℃」通常指静态、无风、内搭合理。<b>风与湿</b>是保暖的两大杀手，外层防风比再塞 50g 绒更有效。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <span class="logo-glyph">羽</span>
+          <span>羽榜<small>DownRank</small></span>
+        </a>
+        <p class="disclaimer">一个羽绒服品牌的排序实验：把「哪个牌子好」拆成可调权重的五个维度，让排序逻辑透明可见。</p>
+      </div>
+      <div>
+        <h4>榜单</h4>
+        <ul>
+          <li><a href="ranking.html">实时品牌榜单</a></li>
+          <li><a href="ranking.html?board=extreme">极寒榜</a></li>
+          <li><a href="ranking.html?board=value">性价比榜</a></li>
+          <li><a href="ranking.html?board=urban">都市通勤榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="compare.html">品牌对比台</a></li>
+          <li><a href="about.html">评分方法论</a></li>
+          <li><a href="about.html#glossary">参数词典</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <ul>
+          <li>数据为演示用编辑评分</li>
+          <li>非官方或商业排名</li>
+          <li>价格参数以官方为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 羽榜 DownRank · 演示站点</span>
+      <span>本站不销售商品，不含任何推广链接</span>
+      <span style="margin-left:auto">Made for 羽绒服选购研究</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/ranking.js"></script>
+</body>
+</html>
